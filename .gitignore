@@ -1,0 +1,46 @@
+# Dépendances et compilation
+node_modules/
+dist/
+target/
+src-tauri/gen/
+*.tsbuildinfo
+
+# Moteur Zyphra cloné ou compilé (npm run engine)
+.engine/
+src-tauri/binaries/*
+!src-tauri/binaries/.gitkeep
+
+# Modèles de voix : téléchargés au premier lancement (environ 1,2 Go), jamais dans le dépôt
+*.gguf
+*.safetensors
+
+# Secrets et clés de signature
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Journaux
+*.log
+
+# Fichiers du système
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+
+# Éditeurs
+.idea/
+.vscode/
+*.swp
+
+# Audio produit lors de tests à la racine du projet (ex. lismoi-cli article.pdf -o article.mp3)
+/*.mp3
+/*.wav
+
+# Dossier voice/ : décommentez la ligne suivante s'il contient des enregistrements de personnes
+# (voix de test, extraits pour le clonage). Ne les publiez pas sans leur accord.
+# voice/

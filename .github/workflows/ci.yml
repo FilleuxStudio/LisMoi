@@ -1,0 +1,41 @@
+name: CI
+
+# Vérifications rapides à chaque push / pull request (sans compiler le moteur).
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Dépendances système
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libxdo-dev
+      - name: Tests du cœur (texte, audio)
+        run: cargo test -p lismoi-core
+      - name: Interface
+        run: |
+          npm ci
+          npm run check
+          npm run build
+      - name: Application (compilation)
+        run: |
+          # Binaires factices : la compilation de l'app vérifie seulement leur présence.
+          T=$(rustc -vV | sed -n 's/^host: //p')
+          mkdir -p src-tauri/binaries
+          for b in zonos3-server zonos3-server-cpu spk-encoder-cli; do
+            [ -f "src-tauri/binaries/$b-$T" ] || { printf '#!/bin/sh\necho usage\n' > "src-tauri/binaries/$b-$T"; chmod +x "src-tauri/binaries/$b-$T"; }
+          done
+          cargo clippy -p lismoi --all-targets -- -D warnings

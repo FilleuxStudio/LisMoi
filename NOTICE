@@ -1,0 +1,43 @@
+LisMoi
+Copyright 2026 les contributeurs de LisMoi
+
+LisMoi est distribué sous licence Apache 2.0 (fichier LICENSE).
+
+Les installeurs de LisMoi contiennent ou utilisent les composants tiers suivants. Le texte complet de
+chaque licence se trouve dans le dossier licenses/ (également copié dans l'application installée).
+
+MOTEUR DE SYNTHÈSE VOCALE (binaires zonos3-server et spk-encoder-cli)
+- zonos3.cpp (servers/ggml de https://github.com/Zyphra/ZONOS3-Mini)
+  Copyright (c) 2026 Zyphra, Inc. — licence MIT — licenses/zonos3-engine-MIT.txt
+- ggml (https://github.com/ggml-org/ggml)
+  Copyright (c) 2023-2026 The ggml authors — licence MIT — licenses/ggml-MIT.txt
+- zyphra-textnorm (https://github.com/Zyphra/zyphra-textnorm)
+  Copyright (c) 2026 Zyphra, Inc. — licence MIT — licenses/zyphra-textnorm-MIT.txt
+  Inclut des parties de NVIDIA NeMo-text-processing (Apache 2.0), sacremoses (MIT) et des
+  tables Unicode (Unicode License v3) : voir licenses/zyphra-textnorm-NOTICE.txt,
+  licenses/nemo-Apache-2.0.txt, licenses/sacremoses-MIT.txt, licenses/unicode-3.0.txt.
+
+MODÈLE (téléchargé au premier lancement, non inclus dans ce dépôt ni dans les installeurs)
+- ZONOS3-Mini (https://huggingface.co/Zyphra/ZONOS3-Mini)
+  Copyright Zyphra, Inc. — licence Apache 2.0.
+
+BIBLIOTHÈQUES INTÉGRÉES À L'APPLICATION
+- LAME 3.100 (encodeur MP3), via les crates mp3lame-sys et mp3lame-encoder
+  LAME : GNU LGPL 2 ou ultérieure — licenses/lame-LGPL.txt
+  mp3lame-encoder : GNU LGPL 3.0 — licenses/mp3lame-encoder-LGPL-3.0.txt
+  LAME est lié statiquement. Conformément à la LGPL, le code source complet de LisMoi et les
+  instructions de compilation sont publiés dans ce dépôt : vous pouvez recompiler l'application
+  avec une version modifiée de LAME. Le code source de LAME est disponible sur
+  https://lame.sourceforge.io et dans la crate mp3lame-sys (https://crates.io/crates/mp3lame-sys).
+- Symphonia (décodage audio : MP3, FLAC, AAC, Vorbis…) — Mozilla Public License 2.0
+  licenses/MPL-2.0.txt — sources : https://github.com/pdeljanov/Symphonia
+- cssparser, selectors, dtoa-short, option-ext (dépendances de Tauri) — Mozilla Public License 2.0
+  licenses/MPL-2.0.txt — sources disponibles sur https://crates.io
+- Tauri (https://tauri.app) — MIT ou Apache 2.0
+- Svelte (https://svelte.dev) — MIT
+- Les autres crates Rust et paquets npm utilisés sont sous licences permissives (MIT, Apache 2.0,
+  BSD, ISC, Zlib, Unicode, CDLA-Permissive-2.0). Liste exacte : `cargo metadata` et `npm ls`.
+
+POLICE
+- Atkinson Hyperlegible — Copyright 2020 Braille Institute of America, Inc.
+  SIL Open Font License 1.1 — licenses/atkinson-hyperlegible-OFL-1.1.txt

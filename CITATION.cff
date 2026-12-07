@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Si vous utilisez LisMoi dans vos travaux, merci de le citer comme suit."
+title: "LisMoi : lecture à voix haute locale pour les doctorants et les personnes dyslexiques"
+type: software
+authors:
+  - family-names: Filleux
+    given-names: Dimitri
+version: 0.1.0
+license: Apache-2.0
+repository-code: "https://github.com/FilleuxStudio/lismoi"
+abstract: >-
+  LisMoi transforme des articles, des PDF et des textes en livre audio, avec une voix
+  naturelle, entièrement en local et hors ligne. Conçu pour les doctorants et les chercheurs,
+  et pour les personnes dyslexiques.
+keywords:
+  - text-to-speech
+  - accessibility
+  - dyslexia
+  - offline

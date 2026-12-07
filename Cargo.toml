@@ -1,0 +1,17 @@
+[workspace]
+resolver = "2"
+members = ["core", "src-tauri"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+repository = "https://github.com/FilleuxStudio/lismoi"
+authors = ["Dimitri Filleux"]
+description = "Lecture à voix haute locale, avec une voix naturelle, pour les doctorants et les personnes dyslexiques"
+keywords = ["text-to-speech", "tts", "accessibility", "dyslexia", "offline"]
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = true

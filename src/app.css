@@ -1,0 +1,116 @@
+/* LisMoi — jetons visuels.
+   Idée directrice : la « réglette de lecture » (bande ambrée sur la phrase lue), sur un papier doux et une encre
+   vert profond. Une seule famille de caractères, Atkinson Hyperlegible, conçue pour la lisibilité. */
+
+:root {
+  --paper: #f4fbf6;        /* fond : papier légèrement vert-gris, moins éblouissant que le blanc */
+  --surface: #ffffff;      /* zones de saisie et panneaux */
+  --sunken: #e3f5e9;       /* rail de navigation, zones secondaires */
+  --line: #cde9d7;
+  --ink: #10261a;          /* encre vert profond */
+  --ink-soft: #4e6a5a;
+  --ink-faint: #86a193;
+  --accent: #2fd07f;       /* vert frais et lumineux : boutons d'action (texte foncé dessus) */
+  --accent-ink: #06281a;
+  --accent-strong: #107a44; /* vert profond : contours, repères, textes d'état */
+  --accent-soft: #d6f5e3;
+  --ruler: #ffe68f;        /* réglette de lecture */
+  --ruler-edge: #f2c94c;
+  --danger: #b4372f;
+  --ok: #107a44;
+
+  --font: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --reading-font: var(--font);
+  --reading-size: 20px;
+  --reading-leading: 1.8;
+
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-pill: 999px;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --paper: #0f1a14;
+  --surface: #15241b;
+  --sunken: #0b140f;
+  --line: #22382b;
+  --ink: #e6f2ea;
+  --ink-soft: #a5bfb0;
+  --ink-faint: #6f8a7b;
+  --accent: #3ddc84;
+  --accent-ink: #06281a;
+  --accent-strong: #3ddc84;
+  --accent-soft: #173a27;
+  --ruler: #4d4220;
+  --ruler-edge: #8a7330;
+  --danger: #ff8a80;
+  --ok: #3ddc84;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+#app { height: 100%; }
+
+h1, h2, h3 { line-height: 1.2; margin: 0; font-weight: 700; }
+h1 { font-size: 1.75rem; letter-spacing: -0.01em; }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1rem; }
+p { margin: 0; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+button {
+  cursor: pointer;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: var(--r-sm);
+  padding: 0.5rem 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  line-height: 1.2;
+}
+button:hover:not(:disabled) { border-color: var(--ink-faint); }
+button:disabled { opacity: 0.5; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+button.primary:hover:not(:disabled) { filter: brightness(1.08); }
+button.quiet { border-color: transparent; background: transparent; }
+button.quiet:hover:not(:disabled) { background: var(--sunken); }
+button.danger { color: var(--danger); }
+
+:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 2px; }
+
+input[type="text"], input[type="number"], select, textarea {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 0.5rem 0.65rem;
+}
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238b95a3' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.7rem center;
+  cursor: pointer;
+}
+input[type="range"] { accent-color: var(--accent-strong); width: 100%; }
+input[type="checkbox"] { accent-color: var(--accent-strong); width: 1.05rem; height: 1.05rem; }
+
+.muted { color: var(--ink-soft); }
+.faint { color: var(--ink-faint); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "lismoi",
+  "description": "Lecture à voix haute locale, avec une voix naturelle, pour les doctorants et les personnes dyslexiques",
+  "license": "Apache-2.0",
+  "author": "Dimitri Filleux",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FilleuxStudio/lismoi.git"
+  },
+  "keywords": [
+    "text-to-speech",
+    "tts",
+    "accessibility",
+    "dyslexia",
+    "offline",
+    "tauri",
+    "svelte"
+  ],
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "tauri": "tauri",
+    "engine": "bash scripts/build-engine.sh"
+  },
+  "dependencies": {
+    "@fontsource/atkinson-hyperlegible": "^5.1.0",
+    "@tauri-apps/api": "^2.0.0",
+    "@tauri-apps/plugin-dialog": "^2.0.0",
+    "@tauri-apps/plugin-opener": "^2.0.0"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^5.0.0",
+    "@tauri-apps/cli": "^2.0.0",
+    "@tsconfig/svelte": "^5.0.0",
+    "svelte": "^5.0.0",
+    "svelte-check": "^4.0.0",
+    "typescript": "^5.6.0",
+    "vite": "^6.0.0"
+  }
+}
